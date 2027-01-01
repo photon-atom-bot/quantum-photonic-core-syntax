@@ -30,3 +30,11 @@ Apply this guidance when changing or reviewing the consumer workflow, its source
 Inspect the diff and validate only the changed static artifacts using checks supported by the repository (for example, workflow/YAML syntax checks when available). Check the workflow's documented trigger and references without dispatching it by default. Do not run quantum operations, hardware jobs, or expensive performance workloads as routine verification. If an exact safe check is not documented, inspect the configuration and report that limitation rather than inventing a command or test result.
 
 In the handoff, identify the files reviewed or changed, the static checks actually run and their results, and the evidence supporting any claims. Separate verified facts from README intent, and state unverified dependencies or limitations, including pending suite publication or Actions validation where applicable.
+
+## Zenith Training and Brainwave Inference Context
+
+- Perform model training locally in the configured Zenith environment. Project Brainwave is an FPGA target for inference with an already-trained model; it is not a training accelerator.
+- Keep training, model conversion/compatibility, and inference/deployment as separate stages. Treat Brainwave as a possible inference destination only after training has produced an identified artifact.
+- Do not assume a Zenith runner, hardware details, commands, data or artifact paths, resource limits, Brainwave model format, compiler/runtime, endpoint, service, or credentials. Follow only configuration documented in the project or explicitly supplied by the user; identify missing requirements instead of guessing.
+- Do not start or resume training, consume compute, incur costs, deploy, or invoke inference unless explicitly requested and the relevant authorized configuration is available. Do not claim target compatibility or successful execution without validation evidence.
+- Protect datasets, checkpoints, model artifacts, and credentials; keep them in authorized locations, preserve existing outputs, and respect applicable data/model licenses and approvals.
